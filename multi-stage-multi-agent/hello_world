@@ -5,7 +5,7 @@ pipeline {
         stage('Create Java File') {
             steps {
                 writeFile file: 'HelloWorld.java', text: '''
-public class HelloWorld {
+public class HelloWorl {
     public static void main(String[] args) {
         System.out.println(Hello, World from Jenkins Pipeline!");
     }
