@@ -1,0 +1,38 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Create Java File') {
+            steps {
+                writeFile file: 'HelloWorld.java', text: '''
+public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello, World from Jenkins Pipeline!");
+    }
+}
+'''
+            }
+        }
+
+        stage('Compile') {
+            steps {
+                sh 'javac HelloWorld.java'
+            }
+        }
+
+        stage('Run & Test') {
+            steps {
+                sh 'java HelloWorld'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Build and test succeeded!'
+        }
+        failure {
+            echo 'Build or test failed. Check the console log above.'
+        }
+    }
+}
